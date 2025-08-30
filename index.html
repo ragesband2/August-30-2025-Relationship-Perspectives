@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Perspectives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .intro {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        th {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, box-shadow 2s ease;
+        }
+
+        .text-content {
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: all 2s ease;
+        }
+
+        @keyframes colorShift {
+            0% { color: #ff6b6b; }
+            25% { color: #4ecdc4; }
+            50% { color: #45b7d8; }
+            75% { color: #96ceb4; }
+            100% { color: #ffeaa7; }
+        }
+
+        .animate-text {
+            animation: colorShift 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,215,0,0.6); }
+            100% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite;
+        }
+
+        .voice-indicator {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .speaking .voice-indicator {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            .image-container {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Perspectives</h1>
+        
+        <div class="intro">
+            <p>I've experienced deep pain from traditional monogamy after 9 years of heartfelt commitment. Due to past failures—especially in first and second loves—I want to avoid the painful experience of being alone when my partner moves on.</p>
+            <p>In my view, polygamy is the solution: it's safer because you're not dependent on just one person, and there are "slots" that can love you faithfully.</p>
+            <p>I'm also angry at former partners who cheated or moved on quickly. I don't want any more "monogamous red flags"—they damage both mind and heart. I just want to "leave" them and find new partners who aren't "taken."</p>
+            <p>I continue to believe that polygamy is a "green flag": safer, greater chance of finding true love, and won't leave you behind.</p>
+            <p>Finally, I declare that I no longer hope for traditional monogamy due to past traumas. I force myself to move away from "red flags" (ex-monogamy, ex-bigamy) and toward "green flags" (polygamy, concubinage).</p>
+            <p>My goal is to protect my heart and mind through multiple relationships, and never return to past hurts.</p>
+        </div>
+
+        <table id="relationshipTable">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Pros & Cons</th>
+                    <th>Visual Representation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="clickable" data-type="monogamy">
+                        <strong>Monogamy</strong><br>
+                        Traditional One-to-One Relationship
+                    </td>
+                    <td class="clickable" data-type="monogamy-desc">
+                        Exclusive partnership between two people. Deep emotional connection but high dependency risk.
+                    </td>
+                    <td class="clickable" data-type="monogamy-pros-cons">
+                        <span class="pro">Deep intimacy • Emotional security</span><br>
+                        <span class="con">High breakup risk • Dependency issues</span>
+                    </td>
+                    <td class="clickable" data-type="monogamy-image">
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/monogamy/300/150.jpg" alt="Monogamy couple">
+                        </div>
+                        <div class="text-content">Traditional partnership model</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-type="polygamy">
+                        <strong>Polygamy</strong><br>
+                        Multiple Partnerships
+                    </td>
+                    <td class="clickable" data-type="polygamy-desc">
+                        Maintaining relationships with multiple partners simultaneously. Reduces dependency risks.
+                    </td>
+                    <td class="clickable" data-type="polygamy-pros-cons">
+                        <span class="pro">Reduced dependency • More support</span><br>
+                        <span class="con">Complex logistics • Potential jealousy</span>
+                    </td>
+                    <td class="clickable" data-type="polygamy-image">
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/polygamy/300/150.jpg" alt="Polygamy family">
+                        </div>
+                        <div class="text-content">Multiple committed relationships</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-type="concubinage">
+                        <strong>Concubinage</strong><br>
+                        Secondary Relationships
+                    </td>
+                    <td class="clickable" data-type="concubinage-desc">
+                        Primary relationship with additional secondary partnerships. Historical practice with modern variations.
+                    </td>
+                    <td class="clickable" data-type="concubinage-pros-cons">
+                        <span class="pro">Emotional backup • Social acceptance</span><br>
+                        <span class="con">Power imbalances • Legal complications</span>
+                    </td>
+                    <td class="clickable" data-type="concubinage-image">
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/concubinage/300/150.jpg" alt="Concubinage arrangement">
+                        </div>
+                        <div class="text-content">Primary with secondary relationships</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-type="open-relationship">
+                        <strong>Open Relationship</strong><br>
+                        Non-exclusive Partnership
+                    </td>
+                    <td class="clickable" data-type="open-relationship-desc">
+                        Primary partnership with permission for outside connections. Focus on communication over exclusivity.
+                    </td>
+                    <td class="clickable" data-type="open-relationship-pros-cons">
+                        <span class="pro">Freedom exploration • Reduced pressure</span><br>
+                        <span class="con">Communication challenges • Jealousy management</span>
+                    </td>
+                    <td class="clickable" data-type="open-relationship-image">
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/openrelationship/300/150.jpg" alt="Open relationship">
+                        </div>
+                        <div class="text-content">Non-exclusive partnership model</div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-type="bigamy">
+                        <strong>Bigamy</strong><br>
+                        Illegal Dual Marriage
+                    </td>
+                    <td class="clickable" data-type="bigamy-desc">
+                        Simultaneous marriage to multiple partners without disclosure. Legally prohibited in most jurisdictions.
+                    </td>
+                    <td class="clickable" data-type="bigamy-pros-cons">
+                        <span class="pro">Hidden relationships • No accountability</span><br>
+                        <span class="con">Legal consequences • Trust violations</span>
+                    </td>
+                    <td class="clickable" data-type="bigamy-image">
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/bigamy/300/150.jpg" alt="Bigamy situation">
+                        </div>
+                        <div class="text-content">Illegal simultaneous marriages</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Text content for each type
+        const texts = {
+            monogamy: "Monogamy represents traditional one-to-one relationships. While offering deep intimacy, it creates high dependency risks that can lead to significant pain when relationships end.",
+            monogamyDesc: "Exclusive partnerships focus intense emotional energy on a single person, creating vulnerability when that connection fails.",
+            monogamyProsCons: "Pros include deep emotional bonds and sense of security. Cons involve high breakup impact and dependency issues that can damage self-worth.",
+            monogamyImage: "Visual representation shows the traditional coupling model that has caused past relationship traumas.",
+            
+            polygamy: "Polygamy offers an alternative approach by distributing emotional investment across multiple partners, reducing the catastrophic impact of any single relationship ending.",
+            polygamyDesc: "This model provides built-in support systems and reduces the all-or-nothing nature of traditional relationships.",
+            polygamyProsCons: "Advantages include emotional redundancy and shared responsibilities. Challenges involve managing multiple connections and potential complexities.",
+            polygamyImage: "The visual demonstrates how multiple committed relationships can provide safety nets against isolation and heartbreak.",
+            
+            concubinage: "Concubinage historically involved primary relationships with secondary partnerships, offering structured alternatives to exclusive monogamy.",
+            concubinageDesc: "This arrangement allows for primary commitment while maintaining additional supportive connections.",
+            concubinageProsCons: "Benefits include social structures and emotional backup. Drawbacks involve power dynamics and legal complications in modern contexts.",
+            concubinageImage: "The image illustrates hierarchical relationship structures that some find provide stability while others see as unequal.",
+            
+            openRelationship: "Open relationships prioritize communication and transparency over sexual exclusivity, allowing partners freedom within agreed boundaries.",
+            openRelationshipDesc: "Partners maintain primary commitments while exploring external connections with mutual consent and clear agreements.",
+            openRelationshipProsCons: "Strengths include reduced pressure and opportunities for growth. Weaknesses involve navigating jealousy and establishing healthy boundaries.",
+            openRelationshipImage: "This visualization shows non-traditional partnership models focused on autonomy rather than possession.",
+            
+            bigamy: "Bigamy involves illegal simultaneous marriages without disclosure, representing deceptive relationship practices that violate trust.",
+            bigamyDesc: "This hidden approach to relationships creates situations where partners are unaware of each other's existence.",
+            bigamyProsCons: "Superficially offers multiple connections, but fundamentally建立在欺骗和缺乏透明度上，最终导致关系崩溃和法律后果。",
+            bigamyImage: "The imagery depicts secretive dual lives that often unravel with devastating consequences for all involved."
+        };
+
+        // Function to speak text
+        function speakText(text, element) {
+            if (currentUtterance) {
+                synth.cancel();
+            }
+            
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'en-US';
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            
+            element.classList.add('speaking');
+            
+            currentUtterance.onend = () => {
+                element.classList.remove('speaking');
+                currentUtterance = null;
+            };
+            
+            currentUtterance.onerror = () => {
+                element.classList.remove('speaking');
+                currentUtterance = null;
+            };
+            
+            synth.speak(currentUtterance);
+        }
+
+        // Function to apply visual effects
+        function applyEffects(element) {
+            // Apply hue/saturation effect
+            const img = element.querySelector('img');
+            if (img) {
+                img.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${1 + Math.random() * 2})`;
+                setTimeout(() => {
+                    img.style.filter = '';
+                }, 2000);
+            }
+            
+            // Apply text animation
+            const textContent = element.querySelector('.text-content');
+            if (textContent) {
+                textContent.classList.add('animate-text', 'glow-effect');
+                setTimeout(() => {
+                    textContent.classList.remove('animate-text', 'glow-effect');
+                }, 2000);
+            }
+        }
+
+        // Add click listeners to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', function() {
+                const dataType = this.getAttribute('data-type');
+                const textToSpeak = texts[dataType];
+                
+                // Apply visual effects
+                applyEffects(this);
+                
+                // Speak the text
+                speakText(textToSpeak, this);
+            });
+        });
+
+        // Add hover effects for better UX
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(255,255,255,0.1)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
